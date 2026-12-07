@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BREAKPOINT — 3D Eight Ball</title>
+<title>BREAKPOINT — 2D + 3D Eight Ball</title>
 <meta name="description" content="A full-screen, 3D eight-ball pool game. Play against the computer or a friend.">
 <style>
 :root{color-scheme:dark;--gold:#e7bd70;--ink:#101513;--panel:rgba(12,18,16,.88);--line:rgba(232,203,145,.24)}
@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}.action{width:100%;padding:11px 12px;border-r
 </head>
 <body>
 <canvas id="scene"></canvas><canvas id="flatScene"></canvas><div class="vignette"></div>
-<header class="topbar"><div class="brand">BREAK<span>POINT</span><small>3D EIGHT BALL CLUB</small></div><div class="topright"><div class="pill" id="matchType">3D TABLE · PRACTICE</div><div class="pill">FULL SCREEN TABLE</div></div></header>
+<header class="topbar"><div class="brand">BREAK<span>POINT</span><small>2D + 3D EIGHT BALL CLUB</small></div><div class="topright"><div class="pill" id="matchType">3D TABLE · PRACTICE</div><div class="pill">FULL SCREEN TABLE</div></div></header>
 <section id="hud"><div class="panel"><div class="eyebrow">MATCH SCORE</div><div class="scoreline"><div class="score active" id="score0"><b>PLAYER 1</b><small id="group0">OPEN TABLE</small></div><div class="score" id="score1"><b>COMPUTER</b><small id="group1">OPEN TABLE</small></div></div><div class="status" id="status">Break shot. Pull back from the cue ball, then release.</div></div></section>
 <section id="controls"><div class="panel"><div class="eyebrow">SHOT CONTROL</div><div class="powerrow"><span>POWER</span><b id="powerText">52%</b></div><div class="powerbar"><i id="powerFill"></i></div><button class="action primary" id="shootBtn">TAKE SHOT</button><button class="action" id="resetBtn">RESET AIM</button><button class="action" id="rackBtn">NEW RACK</button><button class="action" id="menuBtn">MAIN MENU</button></div></section>
 <div id="hint">DRAG BACK FROM THE CUE BALL TO AIM · RELEASE TO SHOOT</div>
@@ -141,7 +141,7 @@ let selected='bot',selectedView='2d';
 document.querySelector('#twoDChoice').onclick=()=>{selectedView='2d';document.querySelector('#twoDChoice').classList.add('selected');document.querySelector('#threeDChoice').classList.remove('selected')};
 document.querySelector('#threeDChoice').onclick=()=>{selectedView='3d';document.querySelector('#threeDChoice').classList.add('selected');document.querySelector('#twoDChoice').classList.remove('selected')};
 document.querySelector('#botChoice').onclick=()=>{selected='bot';document.querySelector('#botChoice').classList.add('selected');document.querySelector('#friendChoice').classList.remove('selected')};document.querySelector('#friendChoice').onclick=()=>{selected='friend';document.querySelector('#friendChoice').classList.add('selected');document.querySelector('#botChoice').classList.remove('selected')};
-function enterGame(){mode=selected;viewMode=selectedView;canvas.style.display=viewMode==='3d'?'block':'none';flatCanvas.style.display=viewMode==='2d'?'block':'none';cameraControls.enabled=viewMode==='3d';document.querySelector('#menu').style.display='none';document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='flex';document.querySelector('#matchType').textContent=(viewMode==='3d'?'3D TABLE':'2D CLASSIC')+' · '+(mode==='bot'?'VS COMPUTER':'LOCAL 2 PLAYER');document.querySelector('#score1 b').textContent=mode==='bot'?'COMPUTER':'PLAYER 2';rack()}
+function enterGame(){mode=selected;viewMode=selectedView;canvas.style.display=viewMode==='3d'?'block':'none';flatCanvas.style.display=viewMode==='2d'?'block':'none';cameraControls.enabled=viewMode==='3d';document.querySelector('#hint').textContent=viewMode==='3d'?'LEFT-DRAG TO AIM · RIGHT-DRAG TO ROTATE CAMERA · SCROLL TO ZOOM':'DRAG BACK FROM THE CUE BALL TO AIM · RELEASE TO SHOOT';document.querySelector('#menu').style.display='none';document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='flex';document.querySelector('#matchType').textContent=(viewMode==='3d'?'3D TABLE':'2D CLASSIC')+' · '+(mode==='bot'?'VS COMPUTER':'LOCAL 2 PLAYER');document.querySelector('#score1 b').textContent=mode==='bot'?'COMPUTER':'PLAYER 2';rack()}
 document.querySelector('#startBtn').onclick=enterGame;document.querySelector('#menuBtn').onclick=()=>{cameraControls.enabled=false;document.querySelector('#hud').style.display='none';document.querySelector('#controls').style.display='none';document.querySelector('#menu').style.display='grid';};document.querySelector('#againBtn').onclick=rack;document.querySelector('#resultMenuBtn').onclick=()=>{hideResult();document.querySelector('#menuBtn').click()};
 let last=performance.now();
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(rolling)updatePhysics(dt);if(aiTimer>0){aiTimer-=dt;if(aiTimer<=0)botTurn()}
