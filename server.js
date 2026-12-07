@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import dns from "node:dns/promises";
 import net from "node:net";
