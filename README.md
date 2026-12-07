@@ -2,19 +2,27 @@
 
 A browser-based, **3D-only** eight-ball pool game. The play surface fills the screen, with an angled 3D camera, shaded numbered balls, wood rails, pockets, table lighting, and a compact match HUD.
 
+## Table model preview
+
+![Realistic billiard table model used as the wooden table reference](https://mint.gg/free-3d-models/billiard-pool-table.webp)
+
+The game uses this licensed 3D asset as its table base, then builds the regulation-shaped playing bed, rails, pockets, and playable balls in Three.js.
+
 ## Play
 
-Open **[index.html](./index.html)** in a modern browser.
+### Quick setup
 
-For the most reliable experience, run it from a local web server (ES modules and browser security policies can behave differently when opening a file directly):
+1. Download the repository or open it in GitHub.
+2. Make sure `index.html` is in the project root.
+3. Start a local web server from that folder (recommended because browser security rules can block JavaScript modules when opening an HTML file directly):
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+4. Open **http://localhost:8000** in Chrome.
 
-You can also enable GitHub Pages for this repository and open the published site.
+Alternatively, enable GitHub Pages in **Settings → Pages**, select the `main` branch and root folder, save, and open the published Pages URL.
 
 ## Controls
 
