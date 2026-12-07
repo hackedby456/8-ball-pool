@@ -1,73 +1,63 @@
-# BREAKPOINT — 3D Eight Ball Pool
+# BREAKPOINT — 8 Ball Pool
 
-A browser-based, **3D-only** eight-ball pool game. The play surface fills the screen, with an angled 3D camera, shaded numbered balls, wood rails, pockets, table lighting, and a compact match HUD.
+A full-screen browser pool game with two playable table views: **2D Classic** (overhead) and **3D Rotatable**. Play against a computer opponent or take turns with a friend on the same device.
 
-## Table model preview
+## Start the game
 
-![Realistic billiard table model used as the wooden table reference](https://mint.gg/free-3d-models/billiard-pool-table.webp)
+1. Download or clone this repository.
+2. Open a terminal in the project folder.
+3. Start a local web server:
 
-The game uses this licensed 3D asset as its table base, then builds the regulation-shaped playing bed, rails, pockets, and playable balls in Three.js.
+   ```bash
+   python3 -m http.server 8000
+   ```
 
-## Play
+4. Open **http://localhost:8000** in Chrome or another modern browser.
 
-### Quick setup
+You can also publish the repository using GitHub Pages: open **Settings → Pages**, select the `main` branch and root folder, then save.
 
-1. Download the repository or open it in GitHub.
-2. Make sure `index.html` is in the project root.
-3. Start a local web server from that folder (recommended because browser security rules can block JavaScript modules when opening an HTML file directly):
+> The game loads Three.js as browser modules from jsDelivr, so an internet connection is needed. Opening through a local server is more reliable than double-clicking the HTML file.
 
-```bash
-python3 -m http.server 8000
-```
+## Choose a game
 
-4. Open **http://localhost:8000** in Chrome.
-
-Alternatively, enable GitHub Pages in **Settings → Pages**, select the `main` branch and root folder, save, and open the published Pages URL.
+- **2D Classic:** flat overhead table that fills the play area.
+- **3D Rotatable:** Three.js 3D table. Drag with the right mouse button to orbit the camera, scroll to zoom, and use a left-button drag on the table to aim.
+- **Vs Computer:** play against the built-in basic bot.
+- **Local 2 Player:** pass the same computer/device between players.
 
 ## Controls
 
-- **Aim:** click/touch the table and drag backward from the cue ball.
-- **Shoot:** release the pointer, or use **TAKE SHOT**.
-- **Power:** the length of your pull-back controls shot strength.
-- **Reset Aim:** restores the default aim.
-- **New Rack:** resets the current match.
+| Action | 2D Classic | 3D Rotatable |
+|---|---|---|
+| Aim | Drag backward from cue ball | Left-click and drag backward from cue ball |
+| Shoot | Release the drag or press **TAKE SHOT** | Release the drag or press **TAKE SHOT** |
+| Rotate camera | Not applicable | Right-click and drag |
+| Zoom | Not applicable | Mouse wheel / trackpad scroll |
+| Reset aim | **RESET AIM** | **RESET AIM** |
+| New game | **NEW RACK** | **NEW RACK** |
 
-## Game modes
+Shot power is controlled by how far you pull back from the cue ball. The cue is positioned behind the ball with a small clearance to avoid clipping through it.
 
-- **Vs Computer:** play against a basic computer opponent.
-- **Local 2 Player:** two people take turns on the same device.
+## Technical details
 
-The game uses a simplified eight-ball ruleset and lightweight local physics. It is a browser game prototype, not a tournament rules simulator.
+- One-page HTML/CSS/JavaScript game.
+- Three.js WebGL renderer for the 3D view.
+- Procedural wooden table, felt, rails, pockets, cue and numbered balls; no downloaded table model is required.
+- Canvas-based 2D view shares the same ball positions and game logic.
+- Lightweight local collision and friction simulation.
 
-## Technology
+The eight-ball rules and computer opponent are intentionally simplified. This is a playable browser prototype, not a tournament-grade physics or rules simulator.
 
-- Three.js WebGL renderer
-- Three.js GLTFLoader for the external table asset
-- Procedural 3D ball meshes and numbered ball textures
-- Single-page HTML/CSS/JavaScript application
-
-## 3D asset and credits
-
-The wooden pool-table reference model is the **Billiard Pool Table** model from Mint:
-
-- Model page: https://mint.gg/free-3d-models/billiard-pool-table
-- Direct GLB asset: https://cdn.mint.gg/owned-artifacts/56b7b69d5ad2fd3aca1b833a62c5c1216b30857c423dbbb9dfc3f28a79f4fb3f
-- License: **CC0 1.0 Universal** (public domain dedication; attribution is not required).
-
-The playable felt surface, rails, pockets, balls, cue, lighting, and game logic are created in the project. The external model is loaded at runtime, so the browser needs an internet connection to retrieve it.
-
-Three.js is distributed under the MIT License: https://github.com/mrdoob/three.js/blob/dev/LICENSE
-
-## Repository layout
+## Files
 
 ```
 .
 ├── index.html   # Complete game
-└── README.md    # This guide
+└── README.md    # Setup, controls and project notes
 ```
 
-## Notes
+## Credits
 
-- Requires a WebGL-capable browser.
-- An internet connection is needed for the Three.js modules and the external GLB model.
-- If the external model cannot load, the game still creates its own procedural 3D table.
+- [Three.js](https://threejs.org/) — MIT License: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+- Three.js modules are loaded from [jsDelivr](https://www.jsdelivr.com/).
+
