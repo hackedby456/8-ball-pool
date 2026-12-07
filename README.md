@@ -1,33 +1,38 @@
 # Breakpoint Pool Club
 
-A simple browser-based 8-ball pool game with a classic green-felt table. Choose an overhead 2D view or the original perspective-style 3D view, then play against the computer or a friend on the same device.
+A browser-based 8-ball pool game with two views: a real 3D table with a rotatable camera, and a classic overhead 2D table. Play against the computer or take turns with a friend on the same device.
 
 ## Run it
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
+Open `index.html` in a modern browser. The 3D mode loads Three.js modules from jsDelivr, so an internet connection is required.
 
-No build tools, package installation, or external 3D libraries are required.
+## Modes
 
-## Game modes
-
-- **2D Classic:** straight overhead view.
-- **3D Table:** the original angled perspective view with shaded balls and a foreshortened table.
-- **Vs Computer:** play against a simple computer opponent.
-- **Local 2 Player:** take turns on the same device.
+- **2D Classic:** overhead table view.
+- **3D Rotatable:** a Three.js table with a camera you can orbit and zoom.
+- **Vs Computer:** play against the built-in basic bot.
+- **Local 2 Player:** pass the same device between players.
 
 ## Controls
 
-- Drag away from the cue ball to aim and set shot power.
-- Release to shoot.
-- Use **SHOOT**, **RESET AIM**, and **NEW RACK** in the game panel.
-- Use **SWITCH VIEW** to toggle between 2D and perspective view.
+| Action | 2D | 3D |
+|---|---|---|
+| Aim | Drag backward from cue ball | Left-click and drag backward from cue ball |
+| Shoot | Release or press Take Shot | Release or press Take Shot |
+| Rotate camera | — | Right-click and drag |
+| Zoom | — | Mouse wheel / trackpad |
+| Reset aim | Reset Aim | Reset Aim |
+| New rack | New Rack | New Rack |
 
 ## Physics
 
-The game uses a lightweight canvas-based ball simulation with ball-to-ball collisions, rail rebounds, friction, and pockets. Physics is calculated in multiple smaller substeps each animation frame to reduce balls passing through one another at high speed.
+Ball movement includes friction, rail rebounds, pockets, and ball-to-ball collisions. The 3D physics uses multiple smaller simulation steps per frame to reduce balls passing through one another.
 
 ## Files
 
-- `index.html` — complete game.
+- `index.html` — game and all rendering/physics code.
 - `README.md` — setup and controls.
+
+## Credit
+
+[Three.js](https://threejs.org/) is used for the 3D renderer and OrbitControls.
