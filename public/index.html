@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>ProjectEZ Embed Proxy</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ProjectEZ home"><span class="brand-mark">P</span><span>ProjectEZ</span></a>
+      <span class="local-pill"><i></i> LOCAL PROXY</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">YOUR LOCAL EMBED WORKSPACE</p>
+      <h1>Put the web <span>inside your workspace.</span></h1>
+      <p class="sub">Load pages from domains you have configured and are authorized to access.</p>
+    </section>
+    <section class="toolbar" aria-label="Address bar">
+      <form id="load-form">
+        <span class="globe">◎</span>
+        <input id="address" type="url" placeholder="https://your-domain.com/page" autocomplete="url" required>
+        <button class="go" type="submit">Load page <span>↗</span></button>
+      </form>
+      <div class="controls">
+        <button id="back" title="Back" aria-label="Back">←</button>
+        <button id="forward" title="Forward" aria-label="Forward">→</button>
+        <button id="reload" title="Reload" aria-label="Reload">↻</button>
+        <span class="divider"></span>
+        <span id="status">Waiting for a URL</span>
+        <button id="fullscreen" class="fullscreen">Fullscreen ⛶</button>
+      </div>
+    </section>
+    <section class="viewer" id="viewer">
+      <div class="empty" id="empty">
+        <div class="empty-icon">↗</div>
+        <h2>Your page appears here</h2>
+        <p>Add an allowed domain in your <code>.env</code> file, restart the server, then paste a URL above.</p>
+        <span class="hint">Example: https://example.com</span>
+      </div>
+      <iframe id="frame" title="Proxied website" referrerpolicy="no-referrer" allow="fullscreen" hidden></iframe>
+    </section>
+    <footer>
+      <span>ProjectEZ · Runs on your computer</span>
+      <span id="allowlist">Checking configured domains…</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
