@@ -1,104 +1,125 @@
-# ProjectEZ Embed Proxy
+# Mpro1 — your own local AI
 
-A local website viewer with a small reverse-proxy backend. It is designed for domains you own or are authorized to access.
+Mpro1 is an experimental language model project built from scratch in this repository. It does **not** wrap Qwen, call ChatGPT, or download pretrained model weights. The neural-network architecture, byte tokenizer, training loop, inference code, and chat UI are included here.
 
-## What it does
+> **Honest status:** the model begins with random weights. It is not a capable assistant until you train it on a large, high-quality text corpus. A small demo run only proves that the training pipeline works; it does not create ChatGPT-level intelligence.
 
-- A browser-style embed viewer with URL bar, back, forward, reload, and fullscreen.
-- Sends page and supported asset requests through the local Node server.
-- Rewrites common HTML and CSS asset links so they use the local proxy.
-- Restricts requests to an explicit hostname allowlist.
-- Binds the server to `127.0.0.1` so it is not exposed to your network by default.
+## What is included
 
-**Important:** this is not a universal bypass. It does not defeat login requirements, paywalls, school/work network controls, CAPTCHAs, or a site's anti-embedding security policy. Some complex websites may not work because they rely on advanced JavaScript, service workers, WebSockets, or strict content-security policies. Only add domains you control or have permission to proxy.
+- `mpro1/model.py` — custom decoder-only transformer with causal self-attention and an MLP.
+- Byte-level tokenizer — UTF-8 bytes, 256 possible token values; no pretrained tokenizer.
+- `train.py` — trains new weights from local text files.
+- `app.py` — local chat server and model inference.
+- `web/` — Mpro1 chat interface.
+- `checkpoints/` — created automatically when training saves the model.
 
-## 1. Install Node.js
+![Mpro1 architecture](docs/images/mpro1-architecture.svg)
 
-Install Node.js 20 or newer from [nodejs.org](https://nodejs.org/). On a Chromebook, use a Linux development environment if available.
+## Requirements
 
-## 2. Download this repository
+- Python 3.10 or newer.
+- PyTorch 2.2 or newer.
+- A computer with enough RAM and compute for the chosen model size. CPU training is possible for experiments but can be very slow. A GPU is strongly recommended for meaningful training.
 
-Download the repository ZIP from GitHub and extract it, or clone it:
+## 1. Get the project
+
+Download the ZIP from GitHub and extract it, or clone it:
 
 ```bash
 git clone https://github.com/hackedby456/projectez.git
 cd projectez
 ```
 
-## 3. Install dependencies
+## 2. Install PyTorch
 
-In the project folder, run:
-
-```bash
-npm install
-```
-
-## 4. Configure the allowed domains
-
-Create a file named `.env` in the project folder. Add only hostnames you own or are authorized to access:
-
-```env
-ALLOWED_HOSTS=example.com,www.example.com
-PORT=8787
-```
-
-Do not include `https://`, paths, or wildcards. Separate multiple hostnames with commas. The server checks the hostname on every request and redirect.
-
-## 5. Start the proxy
-
-Set the environment variables and start the server.
-
-**macOS / Linux / Chromebook Linux:**
+Create a virtual environment (recommended):
 
 ```bash
-ALLOWED_HOSTS=example.com,www.example.com npm start
+python -m venv .venv
 ```
 
-**Windows PowerShell:**
+Activate it:
 
+**Windows PowerShell**
 ```powershell
-$env:ALLOWED_HOSTS="example.com,www.example.com"
-npm start
+.venv\Scripts\Activate.ps1
 ```
 
-Keep that terminal window open. You should see:
-
-```
-ProjectEZ is running at http://localhost:8787
-Allowed hosts: example.com, www.example.com
+**macOS / Linux / Chromebook Linux**
+```bash
+source .venv/bin/activate
 ```
 
-## 6. Open the website
+Install the dependency:
 
-Open **http://localhost:8787** in Chrome. Paste a URL whose hostname is in your allowlist, then press **Load page**.
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-![ProjectEZ viewer preview](docs/images/viewer-preview.svg)
+If PyTorch installation fails on your device, use the install command recommended by the official PyTorch install selector for your operating system and Python version.
 
-## How requests flow
+## 3. Add training text
 
-![Local proxy architecture](docs/images/proxy-flow.svg)
+Put UTF-8 plain-text `.txt` files into the `data/` folder. You can organize them into subfolders. Use text you own or are allowed to use.
 
-1. Your browser opens the local viewer.
-2. The viewer sends the requested URL to the local Node server.
-3. The server checks the hostname against your allowlist and rejects private-network addresses.
-4. The server fetches the page and rewrites common HTML/CSS asset URLs through the same local proxy.
-5. The viewer displays the response in its frame.
+The quality and size of this corpus directly affect what Mpro1 learns. A handful of paragraphs is not enough to make a useful assistant. Do not include passwords, private messages, or confidential data.
 
-## Troubleshooting
+## 4. Train Mpro1 from random initialization
 
-- **“Host is not allowlisted”** — add the exact hostname to `ALLOWED_HOSTS`, then restart the server.
-- **“No allowed hosts configured”** — create the `.env` file or set the environment variable in your terminal.
-- **Blank page / site refuses to display** — the site may use a strict Content Security Policy or other anti-embedding controls. This project intentionally does not remove those protections.
-- **Some buttons or login flows do not work** — this lightweight proxy does not proxy every JavaScript API, WebSocket, or authenticated browser session.
-- **Port already in use** — set `PORT=8788` and open `http://localhost:8788`.
+For a small CPU-friendly pipeline test:
 
-## Security notes
+```bash
+python train.py --steps 100 --batch-size 2 --context 128 --width 64 --layers 2 --heads 4
+```
 
-- The server listens only on localhost.
-- Only explicitly allowlisted hostnames are accepted.
-- Private and reserved IP address resolutions are rejected.
-- Redirects are rechecked and limited to five hops.
-- Only GET and HEAD requests are supported.
-- No browser cookies or authorization headers are forwarded to upstream sites.
+This is only a smoke test; the resulting model will not be intelligent. For larger experiments, increase the amount and quality of training text, model size, and training steps. Larger settings require much more memory and compute.
 
-Do not deploy this as a public open proxy.
+The default training configuration is:
+
+```bash
+python train.py
+```
+
+Training saves `checkpoints/mpro1.pt` and `checkpoints/training_status.json`. It prints training loss as it runs.
+
+## 5. Start chatting
+
+After a checkpoint has been saved:
+
+```bash
+python app.py
+```
+
+Open **http://127.0.0.1:7860** in your browser. The app listens on localhost only; it is not a public server. Keep the terminal running while you chat.
+
+## Chromebook notes
+
+Run this in the Chromebook's Linux development environment if it is enabled. Install a PyTorch build compatible with that Linux environment. Start with the tiny smoke-test configuration above; training a transformer on a Chromebook CPU may still be slow and memory-intensive. If the device freezes, stop training and reduce `--batch-size`, `--context`, `--width`, and `--layers`.
+
+## What "built from scratch" means here
+
+The code and architecture are original to this project, and every model parameter is initialized randomly before training. It is a GPT-style transformer, which is a well-known architecture family; Mpro1 is not a newly invented branch of mathematics or a pre-trained foundation model. No third-party model weights are included.
+
+This is the foundation for Mpro1, not a finished frontier model. To approach a capable general assistant, the next stages are building a much larger curated dataset, scaling training across suitable GPUs, evaluating quality and safety, instruction tuning, and optimizing inference.
+
+## Project layout
+
+```
+projectez/
+├── app.py
+├── train.py
+├── requirements.txt
+├── mpro1/
+│   ├── __init__.py
+│   └── model.py
+├── data/
+│   └── README.md
+├── checkpoints/       # generated by training
+├── web/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+└── docs/images/
+    └── mpro1-architecture.svg
+```
